@@ -1,0 +1,22 @@
+# Finales de linea fijados por CR-002 (Fase 0).
+#
+# Motivo: `sdd emit` calcula el content_hash sobre los bytes del working tree, mientras que
+# git almacena el blob normalizado. Con core.autocrlf=true en Windows eso hacia que el objeto
+# versionado NO fuera el objeto certificado, y un hash del CAS no se pudiera verificar desde
+# el arbol commiteado. Ver BUG-008 y .sdd/changes/CR-002/CR.md.
+#
+# Con eol=lf el byte en disco y el byte en git son el mismo en cualquier plataforma.
+* text=auto eol=lf
+
+# Binarios: nunca convertir.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.mp4 binary
+*.zip binary
+*.xlsx binary
+*.xls binary
